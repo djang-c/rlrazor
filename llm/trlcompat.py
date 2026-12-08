@@ -27,7 +27,7 @@ def load_causal_lm(path, dtype):
 def env_info():
     import torch, transformers, trl
     d = {"torch": torch.__version__, "transformers": transformers.__version__, "trl": trl.__version__,
-         "python": platform.python_version(), "host": platform.node()}
+         "python": platform.python_version()}
     if torch.cuda.is_available():
         d["gpu"] = torch.cuda.get_device_name(0)
         d["gpu_mem_gib"] = round(torch.cuda.get_device_properties(0).total_memory / 2**30, 1)
