@@ -60,3 +60,10 @@ def test_gold_roundtrip_all_train():
     bad = [r for r in rows if not is_correct(gsm8k_solution_to_target(r["answer"]), gsm8k_gold(r["answer"]))
            or extract_answer(gsm8k_solution_to_target(r["answer"]), strict=True) != gsm8k_gold(r["answer"])]
     assert not bad, f"{len(bad)} gold targets do not parse back, e.g. {bad[0]['answer'][-80:]!r}"
+
+
+def test_non_finite_answers_do_not_crash():
+    # regression: base-model GSM8K eval crashed on outputs like \boxed{\infty} (float("inf") -> int() overflow)
+    for text in ["\\boxed{inf}", "\\boxed{infinity}", "\\boxed{nan}", "the answer is " + "9" * 400]:
+        assert not is_correct(text, "42")
+    assert normalize_num("1e999") == "1e999"

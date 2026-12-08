@@ -108,8 +108,9 @@ klcheck)  # PLAN §6.6
   mkdir -p runs/_checks
   timed checks/kl_self python llm/evaluate.py --model "$MODEL" --base "$MODEL" --force_kl --skip gsm8k,bench \
     --kl_general_prompts $KL_GEN --out runs/_checks/kl_base_base.json
+  # --warmup 0: with the default linear warmup, step 1 runs at lr=0 and the model would not move
   [ -f runs/_checks/sft1/config.json ] || timed checks/sft1 python llm/train_sft.py --model "$MODEL" \
-    --data data/sft_gold.jsonl --out runs/_checks/sft1 --lr 1e-5 --max_steps 1 --micro_bs "$SFT_MICRO"
+    --data data/sft_gold.jsonl --out runs/_checks/sft1 --lr 1e-5 --max_steps 1 --warmup 0 --micro_bs "$SFT_MICRO"
   timed checks/kl_sft1 python llm/evaluate.py --model runs/_checks/sft1 --base "$MODEL" --skip gsm8k,bench \
     --kl_general_prompts $KL_GEN --out runs/_checks/kl_sft1.json
   if [ -n "${KLCHECK_CKPT:-}" ]; then   # 300 vs 600 prompts on a mid-training checkpoint (run after `main`)

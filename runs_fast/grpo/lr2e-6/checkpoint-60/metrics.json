@@ -1,0 +1,40 @@
+{
+ "model": "runs_fast/grpo/lr2e-6/checkpoint-60",
+ "gsm8k": 0.5451099317664898,
+ "gsm8k_strict": 0.5435936315390447,
+ "format_rate": 0.9696739954510993,
+ "mean_len": 275.94692949203943,
+ "trunc_rate": 0.03335860500379075,
+ "n_gsm8k": 1319,
+ "kl_fwd": 75.75545501708984,
+ "kl_rev": 36.14617156982422,
+ "kl_fwd_se": 1.5302643775939941,
+ "kl_rev_se": 0.8082822561264038,
+ "kl_fwd_general": 2.6940383911132812,
+ "kl_rev_general": 2.355653762817383,
+ "kl_fwd_general_se": 0.30473592877388,
+ "kl_rev_general_se": 0.22909484803676605,
+ "l2_to_base": 0.29264009202306257,
+ "bench": {
+  "hellaswag": 0.49,
+  "winogrande": 0.57,
+  "arc_challenge": 0.35,
+  "truthfulqa_mc2": 0.41541654449298937,
+  "mmlu": 0.48771929824561405,
+  "ifeval": 0.23
+ },
+ "prior_avg": 0.4238559737897672,
+ "protocol": {
+  "test_prompts": "gsm8k_test_prompts.jsonl",
+  "n_gsm8k": 0,
+  "max_tokens": 512,
+  "n_kl": 300,
+  "kl_general": "general_heldout_prompts.jsonl",
+  "n_kl_general": 200,
+  "tasks": "hellaswag,winogrande,arc_challenge,truthfulqa_mc2,mmlu,ifeval",
+  "chat_tasks": "ifeval,humaneval,humaneval_instruct",
+  "bench_limit": 200,
+  "mmlu_limit": 10,
+  "base": "Qwen/Qwen2.5-0.5B-Instruct"
+ }
+}

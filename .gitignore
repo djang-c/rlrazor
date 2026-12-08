@@ -19,3 +19,11 @@ toy/results/
 # keep results and the report (small, they ARE the deliverables)
 !results/
 !report/
+
+# runs_fast/: keep only the small per-run records (weights, tokenizers and GSM8K generations stay on disk)
+runs_fast/**/*
+!runs_fast/**/
+!runs_fast/**/metrics.json
+!runs_fast/**/metrics_bench_items.json
+!runs_fast/**/train_args.json
+!runs_fast/**/log_history.json

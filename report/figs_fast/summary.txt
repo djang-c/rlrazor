@@ -1,0 +1,34 @@
+base GSM8K 0.491, prior 0.423; SFT ref sft_teacher/lr1e-5; GRPO ref grpo/lr2e-6
+matched target 0.534
+forgetting~kl_fwd: quadratic R² = 0.080, Spearman ρ = 0.275 over 90 points
+forgetting~kl_fwd_general: quadratic R² = 0.853, Spearman ρ = 0.802 over 90 points
+config                           seeds      bestGSM   prior@best    KL@best  prior@target
+grpo/lr2e-6                          2  0.553±0.014  0.428±0.002    112.422   0.426±0.003
+rft_online/lr2e-6                    1        0.525        0.425    102.996           n/a
+sft_general_only/lr5e-5              1        0.111        0.410     89.923           n/a
+sft_gold/lr1e-5                      1        0.336        0.427     73.549           n/a
+sft_gold/lr5e-5                      1        0.234        0.393    264.113           n/a
+sft_self_keep1/lr1e-5                1        0.480        0.419     18.976           n/a
+sft_self_keep1/lr5e-5                1        0.312        0.395     59.416           n/a
+sft_self_keep4/lr1e-5                1        0.504        0.429     18.871           n/a
+sft_self_keep4/lr5e-5                1        0.356        0.342     60.586           n/a
+sft_teacher/lr1e-5                   2  0.495±0.015  0.428±0.003     28.285           n/a
+sft_teacher/lr5e-5                   1        0.314        0.391     73.762           n/a
+Q2 sft  p=0.0: best 0.495 prior@best 0.428 KL@best 28.285 prior@0.541 n/a
+Q2 sft  p=0.2: best 0.462 prior@best 0.423 KL@best 19.928 prior@0.541 n/a
+Q2 sft  p=0.4: best 0.471 prior@best 0.421 KL@best 20.228 prior@0.541 n/a
+Q2 sft_lr5e-5 p=0.0: best 0.314 prior@best 0.391 KL@best 73.762 prior@0.541 n/a
+Q2 sft_lr5e-5 p=0.2: best 0.299 prior@best 0.387 KL@best 74.623 prior@0.541 n/a
+Q2 sft_lr5e-5 p=0.4: best 0.290 prior@best 0.383 KL@best 75.883 prior@0.541 n/a
+Q2 grpo p=0.0: best 0.553 prior@best 0.428 KL@best 112.422 prior@0.541 0.426
+Q2 grpo p=0.2: best 0.531 prior@best 0.422 KL@best 54.329 prior@0.541 n/a
+Q2 grpo p=0.4: best 0.472 prior@best 0.424 KL@best 16.460 prior@0.541 n/a
+Q3 self-generated general data m=0.10: final drop 0.025 final GSM8K 0.292
+Q3 self-generated general data m=0.30: final drop 0.048 final GSM8K 0.353
+Q3 control: general data only at lr5e-5: final drop 0.035, final GSM8K 0.094
+Q3 matched accuracy 0.314 (valid: False); GRPO drop 0.000
+Q3 m=0.00: drop@matched n/a (invalid) final drop 0.034 final GSM8K 0.285
+Q3 m=0.10: drop@matched n/a (invalid) final drop 0.028 final GSM8K 0.299
+Q3 m=0.30: drop@matched n/a (invalid) final drop 0.034 final GSM8K 0.349
+Q3 m=0.60: drop@matched n/a (invalid) final drop 0.032 final GSM8K 0.334
+Q3 (SFT lr5e-5) smallest m with forgetting <= GRPO: at matched accuracy None; final models None (GRPO final drop -0.004)

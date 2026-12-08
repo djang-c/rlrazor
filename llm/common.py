@@ -1,5 +1,5 @@
 """Shared helpers: prompts, GSM8K parsing, answer extraction, rewards (with optional noise)."""
-import json, random, re
+import json, math, random, re
 
 SYSTEM = "Please reason step by step, and put your final answer within \\boxed{}."
 
@@ -49,6 +49,8 @@ def normalize_num(s):
             v = float(m[-1].replace(",", ""))
         except ValueError:
             return s
+    if not math.isfinite(v):  # float() accepts "inf"/"nan"/"infinity" and overflows on huge digit strings
+        return s
     return str(int(v)) if abs(v - round(v)) < 1e-6 else f"{v:.4f}".rstrip("0")
 
 
